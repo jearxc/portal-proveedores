@@ -15,7 +15,7 @@ import pe.edu.idat.portalproveedores.entity.SolicitudCompra;
 import pe.edu.idat.portalproveedores.service.PropuestaService;
 import pe.edu.idat.portalproveedores.service.SolicitudCompraService;
 import pe.edu.idat.portalproveedores.service.UsuarioService;
-
+import java.util.UUID;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -145,16 +145,50 @@ public class SolicitudCompraController {
             Authentication authentication)
             throws IOException {
 
+        //para que no este vacio
+        if (archivo.isEmpty()) {
+
+            throw new RuntimeException(
+                    "Debe seleccionar un archivo PDF"
+            );
+
+        }
+        // aca se valida que que sea PDF
+
+        if (!"application/pdf".equals(
+                archivo.getContentType())) {
+
+            throw new RuntimeException(
+                    "Solo se permiten archivos PDF"
+            );
+        }
+
+        // Carpeta protegida
+
         Path carpeta =
-                Paths.get("uploads/propuestas");
+                Paths.get("D:\\portal\\files");
 
         Files.createDirectories(carpeta);
 
+        // Obtener extensión original
+
+        String extension =
+                archivo.getOriginalFilename()
+                        .substring(
+                                archivo.getOriginalFilename()
+                                        .lastIndexOf(".")
+                        );
+
+        // Generar nombre seguro único
+
         String nombreArchivo =
-                archivo.getOriginalFilename();
+                UUID.randomUUID()
+                        + extension;
 
         Path ruta =
                 carpeta.resolve(nombreArchivo);
+
+        // Guardamos el archivo
 
         Files.copy(
                 archivo.getInputStream(),
@@ -162,14 +196,20 @@ public class SolicitudCompraController {
                 StandardCopyOption.REPLACE_EXISTING
         );
 
+        // para obtener la solicitud
+
         SolicitudCompra solicitud =
                 solicitudCompraService.obtenerPorId(id);
+
+        // Obtener proveedor que es autenticado
 
         Proveedor proveedor =
                 usuarioService
                         .obtenerProveedorPorUsername(
                                 authentication.getName()
                         );
+
+        // aqui la cremos la propuesta
 
         Propuesta propuesta =
                 new Propuesta();
@@ -193,6 +233,8 @@ public class SolicitudCompraController {
         propuesta.setProveedor(
                 proveedor
         );
+
+        // esto es para guardar propuesta
 
         propuestaService.guardarPropuesta(
                 propuesta

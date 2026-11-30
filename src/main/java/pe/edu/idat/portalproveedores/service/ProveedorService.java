@@ -30,7 +30,7 @@ public class ProveedorService {
     private final UsuarioRepository usuarioRepository;
     private final RolRepository rolRepository;
     private final PasswordEncoder passwordEncoder;
-
+    private final CryptoService cryptoService;
     public void validarRegistro(RegistroProveedorDTO dto){
 
         if(proveedorRepository.findByRuc(dto.getRuc()).isPresent()){
@@ -78,7 +78,12 @@ public class ProveedorService {
         Proveedor proveedor = Proveedor.builder()
                 .ruc(dto.getRuc())
                 .razonSocial(dto.getRazonSocial())
-                .telefono(dto.getTelefono())
+                .telefono(
+                        cryptoService.encrypt(
+                                dto.getTelefono()
+                        )
+                )
+
                 .direccion(dto.getDireccion())
                 .estado(EstadoProveedor.PENDIENTE)
                 .fechaRegistro(LocalDateTime.now())
