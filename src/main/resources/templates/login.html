@@ -34,7 +34,13 @@
                     <h5 class="text-center mb-4">
                         Iniciar Sesión
                     </h5>
+                    <div
+                            th:if="${param.registroExitoso}"
+                            class="alert alert-success">
 
+                        Registro completado correctamente. Ya puede iniciar sesión.
+
+                    </div>
 
 
                     <div

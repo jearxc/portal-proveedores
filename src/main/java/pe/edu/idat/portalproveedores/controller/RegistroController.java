@@ -127,7 +127,7 @@ public class RegistroController {
                 siteKey
         );
 
-        return "registro";
+        return "redirect:/login?registroExitoso";
     }
 
 }
