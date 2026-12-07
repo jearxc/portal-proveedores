@@ -10,6 +10,24 @@
             async
             defer>
     </script>
+    <style>
+
+        .ransa-green-btn {
+
+            background-color: #0B8E3A;
+            color: white;
+            border: none;
+
+        }
+
+        .ransa-green-btn:hover {
+
+            background-color: #087030;
+            color: white;
+
+        }
+
+    </style>
 
     <title>Registro de Proveedor</title>
 
@@ -23,9 +41,19 @@
 
         <div class="col-md-8">
 
-            <h1 class="text-center mb-4">
-                Registro de Proveedor
-            </h1>
+            <div class="text-center mb-4">
+
+                <img
+                        th:src="@{/images/ransa-logo.png}"
+                        alt="Ransa"
+                        width="180"
+                        class="mb-3">
+
+                <h1>
+                    Registro de Proveedor
+                </h1>
+
+            </div>
 
             <div
                     th:if="${mensaje}"
@@ -173,7 +201,7 @@
 
                         <button
                                 type="submit"
-                                class="btn btn-primary w-100">
+                                class="btn ransa-green-btn w-100">
 
                             Registrarse
 

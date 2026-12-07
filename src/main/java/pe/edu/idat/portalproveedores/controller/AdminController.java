@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import pe.edu.idat.portalproveedores.repository.AuditoriaRepository;
 import pe.edu.idat.portalproveedores.repository.ProveedorRepository;
+import pe.edu.idat.portalproveedores.service.CryptoService;
 import pe.edu.idat.portalproveedores.service.UsuarioService;
 import pe.edu.idat.portalproveedores.entity.enums.EstadoProveedor;
 @Controller
@@ -17,8 +18,29 @@ public class AdminController {
     private final ProveedorRepository proveedorRepository;
     private final UsuarioService usuarioService;
     private final AuditoriaRepository auditoriaRepository;
+    private final CryptoService cryptoService;
     @GetMapping("/admin/proveedores")
     public String listarProveedores(Model model){
+
+        var proveedores =
+                proveedorRepository.findAll();
+
+        proveedores.forEach(proveedor -> {
+
+            try {
+
+                proveedor.setTelefono(
+                        cryptoService.decrypt(
+                                proveedor.getTelefono()
+                        )
+                );
+
+            } catch (Exception e) {
+
+
+            }
+
+        });
 
         model.addAttribute(
                 "proveedores",
