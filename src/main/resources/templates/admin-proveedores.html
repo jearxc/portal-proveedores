@@ -1,178 +1,127 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-            rel="stylesheet">
-    <title>Administración de Proveedores</title>
-</head>
-<body>
-<div class="container mt-4">
+<head th:replace="~{fragments/layout :: head('Administración de Proveedores | Portal de Proveedores')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="~{fragments/layout :: navbar('admin','proveedores')}"></div>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<main class="flex-grow-1 main-content">
+    <div class="container">
 
-        <h1 class="text-primary m-0">
-            Panel de Administración- RANSA
-        </h1>
-
-        <div class="d-flex gap-2">
-            <a
-                    th:href="@{/admin/solicitudes/nueva}"
-                    class="btn btn-success">
-                Nueva Solicitud
-            </a>
-            <a
-                    th:href="@{/admin/solicitudes}"
-                    class="btn btn-sucess">
-                Ver Solicitudes
-            </a>
-            <a
-                    th:href="@{/admin/auditoria}"
-                    class="btn btn-sucess">
-                Ver Auditoría
-            </a>
-
-            <form th:action="@{/logout}" method="post">
-
-                <button
-                        type="submit"
-                        class="btn btn-danger">
-                    Cerrar Sesión
-                </button>
-
-            </form>
-
-        </div>
-
-    </div>
-
-<br><br>
-
-    <h2>Resumen</h2>
-
-    <div class="row">
-
-        <div class="col-md-3">
-            <div class="card text-bg-primary mb-3">
-                <div class="card-body">
-                    <h5 class="card-title">Total</h5>
-                    <h2 th:text="${total}"></h2>
-                </div>
+        <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h1 class="page-title h3 mb-0">Panel de Administración</h1>
+                <p class="page-subtitle">Gestión de proveedores — RANSA</p>
             </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card text-bg-warning mb-3">
-                <div class="card-body">
-                    <h5 class="card-title">Pendientes</h5>
-                    <h2 th:text="${pendientes}"></h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card text-bg-success mb-3">
-                <div class="card-body">
-                    <h5 class="card-title">Aprobados</h5>
-                    <h2 th:text="${aprobados}"></h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card text-bg-danger mb-3">
-                <div class="card-body">
-                    <h5 class="card-title">Rechazados</h5>
-                    <h2 th:text="${rechazados}"></h2>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-<hr>
-    <hr>
-
-    <h3 class="mb-3">
-        Lista de Proveedores
-    </h3>
-
-    <table class="table table-striped table-hover align-middle">
-
-    <tr>
-        <th>ID</th>
-        <th>RUC</th>
-        <th>Razón Social</th>
-        <th>Teléfono</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-    </tr>
-
-    <tr th:each="proveedor : ${proveedores}">
-
-        <td th:text="${proveedor.id}"></td>
-
-        <td th:text="${proveedor.ruc}"></td>
-
-        <td th:text="${proveedor.razonSocial}"></td>
-
-        <td th:text="${proveedor.telefono}"></td>
-
-        <td>
-
-    <span
-            th:if="${proveedor.estado.name() == 'APROBADO'}"
-            class="badge bg-success">
-        APROBADO
-    </span>
-
-            <span
-                    th:if="${proveedor.estado.name() == 'PENDIENTE'}"
-                    class="badge bg-warning text-dark">
-        PENDIENTE
-    </span>
-
-            <span
-                    th:if="${proveedor.estado.name() == 'RECHAZADO'}"
-                    class="badge bg-danger">
-        RECHAZADO
-    </span>
-
-        </td>
-
-        <td>
             <div class="d-flex gap-2">
-            <form
-                    th:if="${proveedor.estado.name() == 'PENDIENTE'}"
-                    th:action="@{/admin/proveedores/aprobar/{id}(id=${proveedor.id})}"
-                    method="post">
-
-                <button type="submit"
-                class="btn btn-success">
-                    Aprobar
-                </button>
-
-            </form>
-
-
-
-            <form
-                    th:if="${proveedor.estado.name() == 'PENDIENTE'}"
-                    th:action="@{/admin/proveedores/rechazar/{id}(id=${proveedor.id})}"
-                    method="post">
-
-                <button type="submit"
-                class="btn btn-danger">
-                    Rechazar
-                </button>
+                <a th:href="@{/admin/solicitudes/nueva}" class="btn btn-ransa">
+                    <i class="bi bi-plus-lg me-1"></i> Nueva Solicitud
+                </a>
+                <a th:href="@{/admin/solicitudes}" class="btn btn-outline-secondary">
+                    <i class="bi bi-clipboard-data me-1"></i> Ver Solicitudes
+                </a>
+                <a th:href="@{/admin/auditoria}" class="btn btn-outline-secondary">
+                    <i class="bi bi-journal-text me-1"></i> Ver Auditoría
+                </a>
             </div>
-            </form>
+        </div>
 
-        </td>
+        <!-- Resumen -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="card card-ransa stat-card stat-card--total">
+                    <div class="card-body py-3">
+                        <div class="stat-label">Total</div>
+                        <div class="stat-value" th:text="${total}">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card card-ransa stat-card stat-card--pending">
+                    <div class="card-body py-3">
+                        <div class="stat-label">Pendientes</div>
+                        <div class="stat-value" th:text="${pendientes}">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card card-ransa stat-card stat-card--approved">
+                    <div class="card-body py-3">
+                        <div class="stat-label">Aprobados</div>
+                        <div class="stat-value" th:text="${aprobados}">0</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card card-ransa stat-card stat-card--rejected">
+                    <div class="card-body py-3">
+                        <div class="stat-label">Rechazados</div>
+                        <div class="stat-value" th:text="${rechazados}">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    </tr>
+        <!-- Lista de proveedores -->
+        <div class="card card-ransa">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-people me-2"></i>Lista de Proveedores</span>
+                <span class="badge bg-secondary" th:text="${total}">0</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-ransa align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>RUC</th>
+                            <th>Razón Social</th>
+                            <th>Teléfono</th>
+                            <th>Estado</th>
+                            <th class="text-end">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:if="${#lists.isEmpty(proveedores)}">
+                            <td colspan="6" class="empty-state">
+                                <i class="bi bi-inbox"></i>
+                                No hay proveedores registrados.
+                            </td>
+                        </tr>
+                        <tr th:each="proveedor : ${proveedores}">
+                            <td th:text="${proveedor.id}"></td>
+                            <td th:text="${proveedor.ruc}"></td>
+                            <td th:text="${proveedor.razonSocial}"></td>
+                            <td th:text="${proveedor.telefono}"></td>
+                            <td>
+                                <span th:if="${proveedor.estado.name() == 'APROBADO'}" class="badge bg-success">APROBADO</span>
+                                <span th:if="${proveedor.estado.name() == 'PENDIENTE'}" class="badge bg-warning text-dark">PENDIENTE</span>
+                                <span th:if="${proveedor.estado.name() == 'RECHAZADO'}" class="badge bg-danger">RECHAZADO</span>
+                                <span th:if="${proveedor.estado.name() == 'BLOQUEADO'}" class="badge bg-dark">BLOQUEADO</span>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-flex gap-2 justify-content-end" th:if="${proveedor.estado.name() == 'PENDIENTE'}">
+                                    <form th:action="@{/admin/proveedores/aprobar/{id}(id=${proveedor.id})}" method="post">
+                                        <button type="submit" class="btn btn-success btn-sm">
+                                            <i class="bi bi-check-lg me-1"></i>Aprobar
+                                        </button>
+                                    </form>
+                                    <form th:action="@{/admin/proveedores/rechazar/{id}(id=${proveedor.id})}" method="post">
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            <i class="bi bi-x-lg me-1"></i>Rechazar
+                                        </button>
+                                    </form>
+                                </div>
+                                <span th:unless="${proveedor.estado.name() == 'PENDIENTE'}" class="text-muted small">—</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-</table>
     </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
