@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import pe.edu.idat.portalproveedores.entity.SolicitudCompra;
 import pe.edu.idat.portalproveedores.enums.EstadoSolicitud;
 import pe.edu.idat.portalproveedores.repository.SolicitudCompraRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -12,6 +14,11 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class SolicitudCompraService {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(
+                    SolicitudCompraService.class
+            );
 
     private final SolicitudCompraRepository solicitudCompraRepository;
 
@@ -26,6 +33,12 @@ public class SolicitudCompraService {
         );
         solicitudCompraRepository.save(
                 solicitud
+        );
+
+        logger.info(
+                "Solicitud creada: codigo={}, titulo={}",
+                solicitud.getCodigo(),
+                solicitud.getTitulo()
         );
     }
     public List<SolicitudCompra> listarSolicitudes(){
@@ -47,6 +60,11 @@ public class SolicitudCompraService {
         solicitudCompraRepository.save(
                 solicitud
         );
+
+        logger.info(
+                "Solicitud cerrada: id={}",
+                id
+        );
     }
     public void reabrirSolicitud(Long id){
 
@@ -62,11 +80,21 @@ public class SolicitudCompraService {
         solicitudCompraRepository.save(
                 solicitud
         );
+
+        logger.info(
+                "Solicitud reabierta: id={}",
+                id
+        );
     }
     public void eliminarSolicitud(Long id){
 
         solicitudCompraRepository
                 .deleteById(id);
+
+        logger.warn(
+                "Solicitud eliminada: id={}",
+                id
+        );
     }
     public SolicitudCompra obtenerPorId(
             Long id){

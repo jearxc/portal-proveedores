@@ -28,11 +28,18 @@ import org.springframework.core.io.UrlResource;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 @Controller
 @RequiredArgsConstructor
 public class SolicitudCompraController {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(
+                    SolicitudCompraController.class
+            );
 
     private final SolicitudCompraService solicitudCompraService;
     private final PropuestaService propuestaService;
@@ -240,17 +247,32 @@ public class SolicitudCompraController {
                 propuesta
         );
 
+        logger.info(
+                "Propuesta enviada: usuario={}, solicitud={}, archivo={}",
+                authentication.getName(),
+                id,
+                nombreArchivo
+        );
+
         return "redirect:/proveedor/solicitudes?success";
     }
 
     @GetMapping("/admin/propuestas/descargar/{id}")
     public ResponseEntity<Resource>
     descargarPropuesta(
-            @PathVariable Long id)
+            @PathVariable Long id,
+            Authentication authentication)
             throws IOException {
 
         Propuesta propuesta =
                 propuestaService.obtenerPorId(id);
+
+        logger.info(
+                "Propuesta descargada: usuario={}, propuesta={}, archivo={}",
+                authentication.getName(),
+                id,
+                propuesta.getNombreArchivo()
+        );
 
         Path ruta =
                 Paths.get(

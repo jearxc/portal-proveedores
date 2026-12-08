@@ -38,6 +38,7 @@ public class SecurityConfig {
                                 "/",
                                 "/login",
                                 "/registro",
+                                "/favicon.ico",
                                 "/css/**",
                                 "/js/**",
                                 "/images/**"

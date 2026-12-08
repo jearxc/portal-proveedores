@@ -55,11 +55,7 @@ public class RegistroController {
 
             Model model){
 
-        System.out.println("ENTRO AL POST");
-
         if(result.hasErrors()){
-
-            System.out.println("HAY ERRORES");
 
             model.addAttribute(
                     "siteKey",
@@ -114,8 +110,6 @@ public class RegistroController {
         }
 
         proveedorService.registrarProveedor(dto);
-
-        System.out.println("VALIDACION OK");
 
         model.addAttribute(
                 "mensaje",
